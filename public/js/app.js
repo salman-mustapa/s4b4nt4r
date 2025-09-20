@@ -1,20 +1,37 @@
-// Tab Switching
-document.querySelectorAll(".nav-link").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-link").forEach(btn => btn.classList.remove("active"));
-    document.querySelectorAll(".tab-pane").forEach(tab => tab.classList.remove("active"));
-
-    button.classList.add("active");
-    document.getElementById(button.dataset.tab).classList.add("active");
-  });
-});
-
-// Simulate running commands
-function runCommand(cmd) {
-  const terminal = document.getElementById("terminal");
-  terminal.innerHTML += `\n> Running: ${cmd}...`;
-  setTimeout(() => {
-    terminal.innerHTML += `\n[+] ${cmd} completed successfully!`;
-    terminal.scrollTop = terminal.scrollHeight;
-  }, 1000);
+function logout() {
+  alert("You have been logged out!");
+  window.location.href = "login.html";
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const loginForm = document.getElementById("loginForm");
+  const pinInput = document.getElementById("pin");
+  const errorMessage = document.getElementById("error-message");
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const pin = pinInput.value.trim();
+
+      // Contoh PIN: 1337 -> Bisa diubah sesuai kebutuhan
+      if (pin !== "1337") {
+        errorMessage.textContent = "Invalid PIN. Access Denied!";
+        errorMessage.style.display = "block";
+        pinInput.value = "";
+        pinInput.focus();
+        return;
+      }
+
+      // Jika PIN benar
+      errorMessage.style.display = "none";
+      const button = loginForm.querySelector("button");
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
+      button.disabled = true;
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1200);
+    });
+  }
+});

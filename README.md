@@ -8,6 +8,7 @@ S4B4NT4R (System Analys Bug & Threat Hunting With AI Support)
 bugbounty-tool/
 ├── public/
 │   ├── index.html       # Dashboard utama
+│   ├── login.html       # Halaman login
 │   ├── css/
 │   │   └── style.css
 │   ├── js/
