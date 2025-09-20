@@ -1,0 +1,22 @@
+# Python venv
+venv_bounty/
+*.pyc
+__pycache__/
+
+# Node modules
+node_modules/
+
+# Environment & config
+.env
+config.json
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# env
+.env

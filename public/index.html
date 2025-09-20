@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BugBounty Toolkit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hacker-header">
+    <h1 class="hacker-title">BugBounty Toolkit</h1>
+    <button class="logout-btn">Logout</button>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-link active" data-tab="dashboard">Dashboard</button>
+    <button class="nav-link" data-tab="tools">Tools</button>
+    <button class="nav-link" data-tab="reports">Reports</button>
+    <button class="nav-link" data-tab="settings">Settings</button>
+  </nav>
+
+  <main class="tab-content">
+    <section id="dashboard" class="tab-pane active">
+      <div class="hacker-card">
+        <h2>System Status</h2>
+        <p><span class="status-indicator status-online"></span> Environment: Online</p>
+      </div>
+
+      <div class="hacker-card">
+        <h2>Terminal Output</h2>
+        <div class="terminal-output" id="terminal">
+          > Welcome to BugBounty Toolkit!
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="tab-pane">
+      <div class="hacker-card">
+        <h2>Reconnaissance Tools</h2>
+        <button class="btn-hacker" onclick="runCommand('subfinder')">Run Subfinder</button>
+        <button class="btn-hacker" onclick="runCommand('httpx')">Run HTTPX</button>
+        <button class="btn-hacker" onclick="runCommand('whatweb')">Run WhatWeb</button>
+      </div>
+    </section>
+
+    <section id="reports" class="tab-pane">
+      <div class="hacker-card">
+        <h2>Reports</h2>
+        <p>No reports generated yet.</p>
+      </div>
+    </section>
+
+    <section id="settings" class="tab-pane">
+      <div class="hacker-card">
+        <h2>Settings</h2>
+        <label>Server Port</label>
+        <input type="number" class="form-control" placeholder="8080">
+        <button class="btn-hacker">Save</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
